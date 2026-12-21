@@ -1,418 +1,464 @@
-
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GYM 360 | Immersive Fitness</title>
+<title>Skycric</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+:root{
+  --habibi-burgundy:#830010;
+  --habibi-burgundy-dark:#5f000b;
+  --habibi-border:#dedede;
+  --habibi-page:#f4f4f4;
+  --habibi-text:#292929;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
 body{
- background:#090b0d;color:white;
- font-family:Arial,sans-serif;
- overflow-x:hidden
+  background:var(--habibi-page);
+  color:var(--habibi-text);
 }
-:root{--orange:#ff5a1f;--dark:#101418}
-header{
- position:absolute;top:0;left:0;width:100%;
- z-index:10;padding:24px 7%;
- display:flex;justify-content:space-between;
- align-items:center;background:linear-gradient(#000b,transparent)
+
+.container{
+  display:flex;
+  flex-direction:row-reverse;
+  min-height:100vh;
 }
-.logo{font-size:28px;font-weight:900;letter-spacing:2px}
-.logo span{color:var(--orange)}
-nav{display:flex;gap:28px}
-nav a{color:white;text-decoration:none;font-size:13px}
-nav a:hover{color:var(--orange)}
-.menu{display:none;background:none;border:0;color:white;font-size:26px}
-.hero{
- height:100vh;min-height:620px;position:relative;
- background:radial-gradient(circle at center,#26323a,#080b0e 70%);
- overflow:hidden
+
+.demo{
+  width:70%;
+  background:#111;
+  position:relative;
 }
-#viewer{position:absolute;inset:0;cursor:grab}
-#viewer:active{cursor:grabbing}
-.hero:after{
- content:"";position:absolute;inset:0;pointer-events:none;
- background:linear-gradient(90deg,#000b,transparent 85%),
- linear-gradient(0deg,#090b0d,transparent 45%)
+
+iframe{
+  width:100%;
+  height:100vh;
+  border:none;
 }
-.hero-content{
- position:absolute;z-index:3;left:9%;top:34%;
- pointer-events:none;max-width:550px
+
+.right{
+  width:30%;
+  padding:30px 22px;
+  background:linear-gradient(180deg,#fff,#eeece8);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow-y:auto;
 }
-.hero-content .eyebrow{color:var(--orange);letter-spacing:5px;font-size:13px}
-.hero h1{
- font-size:clamp(55px,8vw,105px);line-height:.95;
- margin:22px 0;font-weight:900
+
+.box{
+  width:100%;
+  background:#fff;
+  border:1px solid var(--habibi-border);
+  border-radius:8px;
+  padding:26px 20px;
+  text-align:center;
+  box-shadow:0 8px 28px rgba(48,46,42,.12);
 }
-.hero h1 span{color:var(--orange)}
-.hero p{color:#ddd;line-height:1.8;max-width:430px}
-.actions{display:flex;gap:12px;margin-top:28px;pointer-events:auto;flex-wrap:wrap}
-.btn{
- display:inline-block;border:0;background:var(--orange);
- color:white;padding:15px 25px;font-weight:bold;
- text-decoration:none;cursor:pointer;border-radius:3px
+
+.badge{
+  display:inline-block;
+  background:var(--habibi-burgundy);
+  color:#fff;
+  padding:8px 18px;
+  border-radius:30px;
+  font-weight:800;
+  margin-bottom:16px;
 }
-.btn.outline{background:transparent;border:1px solid white}
-.btn:hover{filter:brightness(1.2)}
-.viewer-hint{
- position:absolute;z-index:4;right:5%;bottom:45px;
- font-size:12px;letter-spacing:2px;color:#fff;
- background:#0009;padding:13px 18px;border-radius:30px;
- pointer-events:none
+
+h1{
+  font-size:34px;
+  color:var(--habibi-burgundy-dark);
+  margin-bottom:10px;
+  text-transform:uppercase;
 }
-.viewer-tools{
- position:absolute;z-index:5;right:5%;top:110px;
- display:flex;gap:10px;flex-direction:column
+
+.sub{
+  font-size:17px;
+  line-height:1.5;
+  margin-bottom:22px;
+  color:#000;
 }
-.tool{
- background:#111c;border:1px solid #ffffff44;
- color:white;padding:12px 16px;border-radius:4px;
- cursor:pointer
+
+.features{
+  display:grid;
+  gap:12px;
+  margin:22px 0;
 }
-section{padding:90px 8%}
-.section-label{color:var(--orange);letter-spacing:4px;font-size:12px}
-.section-title{font-size:clamp(32px,5vw,55px);margin:12px 0 35px}
-.section-title span{color:var(--orange)}
-.about{
- display:grid;grid-template-columns:1fr 1fr;gap:50px;
- align-items:center
+
+.feature{
+  background:linear-gradient(90deg,#f7f6f3,#eeece8);
+  border:1px solid var(--habibi-border);
+  padding:14px;
+  border-radius:14px;
+  font-size:17px;
+  font-weight:700;
 }
-.about-art{
- min-height:370px;border-radius:10px;
- background:linear-gradient(135deg,#202c33,#101418);
- display:grid;place-items:center;position:relative;overflow:hidden
+
+.feature span{
+  color:var(--habibi-burgundy-dark);
 }
-.orbit{
- width:220px;height:220px;border:2px solid var(--orange);
- border-radius:50%;box-shadow:0 0 60px #ff5a1f55;
- animation:spin 12s linear infinite;
- display:grid;place-items:center;font-size:65px
+
+/* Signup Button */
+.signup-btn{
+  display:inline-block;
+  margin-top:8px;
+  padding:9px 16px;
+  background:var(--habibi-burgundy);
+  color:#fff;
+  text-decoration:none;
+  border-radius:9px;
+  font-size:15px;
+  font-weight:800;
+  border:1px solid var(--habibi-burgundy-dark);
+  transition:.3s;
 }
-@keyframes spin{to{transform:rotate(360deg)}}
-.about p{color:#aaa;line-height:1.9}
-.stats{display:flex;gap:35px;margin-top:28px;flex-wrap:wrap}
-.stat strong{display:block;font-size:30px;color:var(--orange)}
-.stat small{color:#aaa}
-.cards{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:22px
+
+.signup-btn:hover{
+  background:var(--habibi-burgundy-dark);
+  transform:scale(1.03);
 }
-.card{
- background:linear-gradient(145deg,#1c252b,#101418);
- padding:30px;border:1px solid #ffffff12;
- border-radius:8px;transition:.3s
+
+.website-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-top:16px;
+  font-size:14px;
+  font-weight:bold;
 }
-.card:hover{transform:translateY(-9px);border-color:var(--orange)}
-.card .emoji{font-size:38px}
-.card h3{margin:20px 0 10px}
-.card p{color:#aaa;line-height:1.7}
-.price{font-size:36px;font-weight:bold;color:var(--orange);margin:20px 0}
-.price small{font-size:13px;color:#aaa}
-.trainer{
- min-height:260px;display:flex;flex-direction:column;
- justify-content:flex-end;
- background:linear-gradient(0deg,#000e,transparent),
- linear-gradient(135deg,#29343b,#12171b)
+
+.website-row a{
+  text-decoration:none;
 }
-.trainer h3{color:white}
-.trainer p{color:#ff9a72}
+
+.website{
+  color:var(--habibi-burgundy-dark);
+}
+
+.whatsapp-small{
+  color:#168a45;
+}
+
 .cta{
- text-align:center;
- background:linear-gradient(135deg,#27170f,#111820);
- padding:80px 20px
+  display:block;
+  background:#25D366;
+  color:#fff;
+  text-decoration:none;
+  padding:17px;
+  border-radius:16px;
+  font-size:20px;
+  font-weight:900;
+  margin-top:22px;
+  box-shadow:0 8px 18px rgba(37,211,102,.35);
+  transition:.3s;
 }
-.cta h2{font-size:clamp(35px,6vw,65px);margin:15px}
-.cta p{color:#bbb;margin-bottom:25px}
-form{max-width:550px;margin:auto;display:grid;gap:14px}
-input,select,textarea{
- width:100%;padding:15px;background:#171e23;
- border:1px solid #3c4449;color:white;border-radius:4px
+
+.cta:hover{
+  transform:scale(1.03);
+  background:#1ebe5d;
 }
-footer{
- padding:30px;text-align:center;color:#888;
- border-top:1px solid #333
+
+/* Floating Signup Button */
+.floating-signup{
+  position:absolute;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:50;
+  background:var(--habibi-burgundy);
+  color:#fff;
+  padding:12px 24px;
+  border-radius:8px;
+  font-size:18px;
+  font-weight:900;
+  border:3px solid #fff;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(32,127,104,.35);
+  transition:.3s;
+  text-decoration:none;
+  display:inline-block;
 }
-footer span{color:var(--orange)}
-#status{color:#ff9a72;font-size:12px;margin-top:10px}
-@media(max-width:760px){
- header{padding:20px 5%}
- .menu{display:block}
- nav{
- display:none;position:absolute;top:70px;left:0;width:100%;
- padding:25px;background:#101418;flex-direction:column
- }
- nav.active{display:flex}
- .hero-content{left:7%;right:7%;top:30%}
- .hero-content h1{font-size:60px}
- .viewer-tools{top:auto;bottom:90px;right:15px}
- .viewer-hint{left:15px;right:auto;bottom:35px;font-size:10px}
- section{padding:65px 7%}
- .about{grid-template-columns:1fr}
+
+.floating-signup:hover{
+  transform:translateX(-50%) scale(1.08);
+  background:var(--habibi-burgundy-dark);
+  box-shadow:0 12px 25px rgba(32,127,104,.45);
+}
+
+.trust{
+  margin-top:16px;
+  color:#555;
+  font-size:14px;
+  line-height:1.5;
+}
+
+.footer{
+  margin-top:18px;
+  font-size:12px;
+  color:#666;
+  line-height:1.5;
+}
+
+.bonus-popup{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:grid;
+  place-items:center;
+  padding:20px;
+  background:rgba(0,0,0,.78);
+}
+
+.bonus-popup[hidden]{
+  display:none;
+}
+
+.bonus-dialog{
+  position:relative;
+  width:min(100%,420px);
+  padding:34px 24px 28px;
+  border:2px solid var(--habibi-burgundy);
+  border-radius:10px;
+  background:#fff;
+  text-align:center;
+  color:var(--habibi-text);
+  box-shadow:0 18px 60px rgba(0,0,0,.35);
+  animation:popup-enter .24s ease-out;
+}
+
+.bonus-close{
+  position:absolute;
+  top:8px;
+  right:12px;
+  border:0;
+  background:transparent;
+  color:var(--habibi-burgundy-dark);
+  font-size:28px;
+  line-height:1;
+  cursor:pointer;
+}
+
+.bonus-dialog h2{
+  margin-bottom:10px;
+  color:var(--habibi-burgundy-dark);
+  font-size:30px;
+}
+
+.bonus-dialog p{
+  margin-bottom:22px;
+  color:#455462;
+  line-height:1.5;
+}
+
+.bonus-claim{
+  display:block;
+  padding:14px 18px;
+  border-radius:8px;
+  background:var(--habibi-burgundy);
+  color:#fff;
+  font-size:17px;
+  font-weight:800;
+  text-decoration:none;
+}
+
+.bonus-claim:hover{
+  background:var(--habibi-burgundy-dark);
+}
+
+@keyframes popup-enter{
+  from{opacity:0;transform:translateY(10px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .bonus-dialog{animation:none}
+}
+
+@media(max-width:768px){
+  .container{
+    flex-direction:column-reverse;
+  }
+
+  .demo,
+  .right{
+    width:100%;
+  }
+
+  iframe{
+    height:500px;
+  }
+
+  .right{
+    padding:20px;
+  }
+}
+
+@media(max-width:480px){
+  h1{
+    font-size:28px;
+  }
+
+  .sub{
+    font-size:16px;
+  }
+
+  .feature{
+    font-size:16px;
+    padding:12px;
+  }
+
+  .signup-btn{
+    font-size:14px;
+    padding:8px 13px;
+  }
+
+  .cta{
+    font-size:18px;
+    padding:15px;
+  }
+
+  .website-row{
+    flex-direction:column;
+    gap:8px;
+  }
 }
 </style>
 
-<script type="importmap">
-{
- "imports":{
-  "three":"https://cdn.jsdelivr.net/npm/three@0.177.0/build/three.module.js",
-  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.177.0/examples/jsm/"
- }
-}
-</script>
 </head>
 
 <body>
 
-<header>
- <div class="logo">GYM <span>360°</span></div>
- <button class="menu" onclick="document.querySelector('nav').classList.toggle('active')">☰</button>
- <nav>
-  <a href="#home">HOME</a>
-  <a href="#about">ABOUT</a>
-  <a href="#programs">PROGRAMS</a>
-  <a href="#membership">MEMBERSHIP</a>
-  <a href="#contact">CONTACT</a>
- </nav>
-</header>
-
-<div class="hero" id="home">
- <div id="viewer"></div>
-
- <div class="hero-content">
-  <div class="eyebrow">WELCOME TO THE FUTURE OF FITNESS</div>
-  <h1>TRAIN<br>BEYOND<br><span>LIMITS.</span></h1>
-  <p>Enter the GYM 360 experience. Explore our immersive fitness world and transform your body and mind.</p>
-  <div class="actions">
-   <a class="btn" href="#membership">JOIN THE GYM</a>
-   <a class="btn outline" href="#about">EXPLORE</a>
+<div class="bonus-popup" id="bonusPopup" role="dialog" aria-modal="true" aria-labelledby="bonusTitle">
+  <div class="bonus-dialog">
+    <button class="bonus-close" id="bonusClose" type="button" aria-label="Close bonus popup">&times;</button>
+    <h2 id="bonusTitle">Bonus Offer</h2>
+    <p>10% Deposit Bonus<br>15% Losing Bonus<br>3% Referral Bonus</p>
+    <a class="bonus-claim" href="http://www.skyb2c.com/?code=AUREVIX639">Sign Up with Skycric</a>
   </div>
- </div>
-
- <div class="viewer-tools">
-  <button class="tool" id="playBtn">▶ Play 360° Video</button>
-  <button class="tool" id="pauseBtn">Ⅱ Pause</button>
-  <button class="tool" id="fullBtn">⛶ Fullscreen</button>
-  <label class="tool" style="text-align:center">
-   Upload 360° video
-   <input type="file" id="videoUpload" accept="video/*" hidden>
-  </label>
-  <div id="status">Upload an equirectangular 360° video to begin.</div>
- </div>
- <div class="viewer-hint">↔ DRAG TO LOOK AROUND · 360° EXPERIENCE</div>
 </div>
 
-<section id="about">
- <div class="about">
-  <div class="about-art">
-   <div class="orbit">🏋️</div>
-  </div>
-  <div>
-   <div class="section-label">OUR PHILOSOPHY</div>
-   <h2 class="section-title">MORE THAN<br>A <span>GYM.</span></h2>
-   <p>GYM 360 is a fitness destination built around strength, performance and community. Experience next-generation training with modern facilities, professional coaching and an atmosphere that inspires you to push further.</p>
-   <div class="stats">
-    <div class="stat"><strong>360°</strong><small>Fitness experience</small></div>
-    <div class="stat"><strong>24/7</strong><small>Fitness mindset</small></div>
-    <div class="stat"><strong>100%</strong><small>Your potential</small></div>
-   </div>
-  </div>
- </div>
-</section>
+<div class="container">
 
-<section id="programs">
- <div class="section-label">DISCOVER YOUR POWER</div>
- <h2 class="section-title">OUR <span>PROGRAMS</span></h2>
- <div class="cards">
-  <div class="card"><div class="emoji">🏋️</div><h3>BODY BUILDING</h3><p>Build muscle, strength and confidence with structured training.</p></div>
-  <div class="card"><div class="emoji">🔥</div><h3>FAT BURNING</h3><p>Dynamic workouts to improve endurance and fitness.</p></div>
-  <div class="card"><div class="emoji">🥊</div><h3>BOXING</h3><p>Develop coordination, power and conditioning.</p></div>
-  <div class="card"><div class="emoji">🧘</div><h3>YOGA & FLEXIBILITY</h3><p>Improve balance, mobility and recovery.</p></div>
- </div>
-</section>
-
-<section id="membership">
- <div class="section-label">BECOME A MEMBER</div>
- <h2 class="section-title">CHOOSE YOUR <span>PLAN</span></h2>
- <div class="cards">
-  <div class="card">
-   <h3>BASIC</h3><div class="price">AED 149<small>/month</small></div>
-   <p>Gym access</p><p>Locker facilities</p><p>Standard equipment</p>
-   <br><a class="btn" href="#contact">JOIN NOW</a>
+  <div class="demo">
+    <a href="http://www.skyb2c.com/?code=AUREVIX639" target="_blank" rel="noopener noreferrer" class="floating-signup">SIGN UP WITH Skycric</a>
+    <iframe src="http://www.skyb2c.com/?code=AUREVIX639"></iframe>
   </div>
-  <div class="card">
-   <h3>PREMIUM</h3><div class="price">AED 249<small>/month</small></div>
-   <p>Full gym access</p><p>Group classes</p><p>Fitness assessment</p>
-   <br><a class="btn" href="#contact">JOIN NOW</a>
-  </div>
-  <div class="card">
-   <h3>VIP</h3><div class="price">AED 399<small>/month</small></div>
-   <p>All facilities</p><p>Personal training</p><p>Priority support</p>
-   <br><a class="btn" href="#contact">JOIN NOW</a>
-  </div>
- </div>
-</section>
 
-<section id="trainers">
- <div class="section-label">EXPERT GUIDANCE</div>
- <h2 class="section-title">MEET OUR <span>TRAINERS</span></h2>
- <div class="cards">
-  <div class="card trainer"><h3>STRENGTH COACH</h3><p>Muscle & strength training</p></div>
-  <div class="card trainer"><h3>FITNESS COACH</h3><p>Weight management</p></div>
-  <div class="card trainer"><h3>PERFORMANCE COACH</h3><p>Performance & conditioning</p></div>
- </div>
-</section>
+  <div class="right">
+    <div class="box">
 
-<div class="cta">
- <div class="section-label">YOUR TRANSFORMATION STARTS HERE</div>
- <h2>READY TO GO <span style="color:#ff5a1f">360°?</span></h2>
- <p>Take the first step towards a stronger you.</p>
- <a class="btn" href="#contact">START YOUR JOURNEY</a>
+  <div class="badge">Skycric</div>
+
+  <h1>Get Your ID Now</h1>
+
+  <p class="sub">
+    Fast auto website service with easy deposit support.
+    New users can start quickly through WhatsApp.
+  </p>
+
+  <div class="features">
+
+    <div class="feature">
+      Minimum Deposit: <span>₹100 Only</span>
+    </div>
+
+    <div class="feature">
+      Welcome Bonus: <span>10%</span>
+    </div>
+
+    <div class="feature">
+      Skycric Signup:
+      <a
+        class="signup-btn"
+        href="http://www.skyb2c.com/?code=AUREVIX639"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Sign Up with Skycric
+      </a>
+    </div>
+
+    <div class="feature">
+      Quick Help:
+      <span>Deposit &amp; Withdrawal Support</span>
+    </div>
+
+  </div>
+
+  <div class="website-row">
+
+    <a
+      class="website"
+      href="http://www.skyb2c.com/?code=AUREVIX639"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      🌐 http://www.skyb2c.com/?code=AUREVIX639
+    </a>
+
+    <a
+      class="whatsapp-small"
+      href="https://wa.me/+447351246499"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      💬 WhatsApp
+    </a>
+
+  </div>
+
+  <a
+    class="cta"
+    href="https://wa.me/+447351246499?text=Hello%20I%20want%20new%20Skycric%20ID"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    📲 WhatsApp Now
+  </a>
+
+  <p class="trust">
+    ✅ Trusted Skycric Support<br>
+    ✅ Simple Process<br>
+    ✅ Fast Response
+  </p>
+
+  <div class="footer">
+    18+ Only | Play Responsibly | Follow Your Local Laws | T&amp;C Apply
+  </div>
+
 </div>
 
-<section id="contact">
- <div class="section-label" style="text-align:center">GET IN TOUCH</div>
- <h2 class="section-title" style="text-align:center">JOIN <span>GYM 360</span></h2>
- <form id="joinForm">
-  <input placeholder="Full Name" required>
-  <input type="email" placeholder="Email Address" required>
-  <input type="tel" placeholder="Phone Number" required>
-  <select required>
-   <option value="">Choose Membership</option>
-   <option>Basic</option><option>Premium</option><option>VIP</option>
-  </select>
-  <textarea placeholder="Your message"></textarea>
-  <button class="btn" type="submit">SUBMIT ENQUIRY</button>
- </form>
-</section>
+  </div>
 
-<footer>
- <h2>GYM <span>360°</span></h2>
- <p>TRAIN HARD. LIVE STRONG. GO BEYOND.</p>
- <p>© 2026 GYM 360. All rights reserved.</p>
-</footer>
+</div>
 
-<video id="video360" loop muted playsinline crossorigin="anonymous" style="display:none"></video>
+<script>
+const bonusPopup = document.getElementById('bonusPopup');
+const bonusClose = document.getElementById('bonusClose');
 
-<script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-
-const container = document.getElementById('viewer');
-const video = document.getElementById('video360');
-const status = document.getElementById('status');
-
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(
-  75, container.clientWidth/container.clientHeight, 0.1, 1100
-);
-camera.position.set(0,0,0.1);
-
-const renderer = new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
-renderer.setSize(container.clientWidth,container.clientHeight);
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-container.appendChild(renderer.domElement);
-
-const geometry = new THREE.SphereGeometry(500,64,40);
-geometry.scale(-1,1,1);
-
-const material = new THREE.MeshBasicMaterial({color:0x18242c});
-const sphere = new THREE.Mesh(geometry,material);
-scene.add(sphere);
-
-const controls = new OrbitControls(camera,renderer.domElement);
-controls.enablePan = false;
-controls.enableZoom = true;
-controls.minDistance = 0.1;
-controls.maxDistance = 0.1;
-controls.rotateSpeed = -0.35;
-controls.enableDamping = true;
-controls.dampingFactor = 0.06;
-controls.autoRotate = false;
-
-let texture = null;
-
-function load360Video(url){
- video.pause();
- video.src = url;
- video.load();
-
- video.onloadeddata = async () => {
-  if(texture) texture.dispose();
-
-  texture = new THREE.VideoTexture(video);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  material.map = texture;
-  material.color.set(0xffffff);
-  material.needsUpdate = true;
-
-  try{
-   await video.play();
-   status.textContent = '360° gym video playing. Drag to explore.';
-  }catch(e){
-   status.textContent = 'Video ready. Press Play 360° Video.';
-  }
- };
- video.onerror = () => {
-  status.textContent = 'Could not load video. Try another MP4 file.';
- };
+function closeBonusPopup(){
+  bonusPopup.hidden = true;
 }
 
-document.getElementById('videoUpload').addEventListener('change',e=>{
- const file=e.target.files[0];
- if(!file)return;
- if(!file.type.startsWith('video/')){
-  status.textContent='Please choose a video file.';
-  return;
- }
- const url=URL.createObjectURL(file);
- load360Video(url);
+bonusClose.addEventListener('click', closeBonusPopup);
+bonusPopup.addEventListener('click', (event) => {
+  if(event.target === bonusPopup) closeBonusPopup();
 });
-
-document.getElementById('playBtn').onclick=async()=>{
- if(!video.src){
-  status.textContent='Please upload your 360° video first.';
-  return;
- }
- try{
-  await video.play();
-  status.textContent='360° video playing.';
- }catch(e){
-  status.textContent='Unable to play video.';
- }
-};
-
-document.getElementById('pauseBtn').onclick=()=>{
- video.pause();
- status.textContent='Video paused.';
-};
-
-document.getElementById('fullBtn').onclick=()=>{
- if(container.requestFullscreen) container.requestFullscreen();
-};
-
-function animate(){
- requestAnimationFrame(animate);
- controls.update();
- renderer.render(scene,camera);
-}
-animate();
-
-window.addEventListener('resize',()=>{
- camera.aspect=container.clientWidth/container.clientHeight;
- camera.updateProjectionMatrix();
- renderer.setSize(container.clientWidth,container.clientHeight);
-});
-
-document.getElementById('joinForm').addEventListener('submit',e=>{
- e.preventDefault();
- alert('Thank you! Your GYM 360 enquiry has been received.');
- e.target.reset();
+document.addEventListener('keydown', (event) => {
+  if(event.key === 'Escape') closeBonusPopup();
 });
 </script>
+
 </body>
 </html>
